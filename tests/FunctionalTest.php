@@ -23,6 +23,9 @@ class FunctionalTest extends AbstractTestCase
 
     public function testPlainGoogleDoesNotAcceptConnectMethod()
     {
+        // max_nesting_level was set to 100 for PHP Versions < 5.4 which resulted in failing test for legacy PHP
+        ini_set('xdebug.max_nesting_level', 256);
+
         $proxy = new ProxyConnector('google.com');
 
         $promise = $proxy->connect('google.com:80');
